@@ -1,0 +1,5 @@
+- [ ] Modify notifications_screen.dart to use BookingService.getPendingBookingNotifications() stream instead of local notifications list
+- [ ] Modify my_bookings_screen.dart to use BookingService.getOwnerBookings() stream instead of local bookings list
+- [ ] Update booking_provider.dart to integrate with BookingService for adding, updating, and removing bookings
+- [ ] Ensure notifications_screen calls provider methods when accepting/cancelling bookings
+- [ ] Test the integration to ensure bookings appear in my bookings when accepted, and cancelled when cancelled

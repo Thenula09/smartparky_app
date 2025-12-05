@@ -1,0 +1,24 @@
+description: This file stores settings for Dart & Flutter DevTools.
+documentation: https://docs.flutter.dev/tools/devtools/extensions#configure-extension-enablement-states
+extensions:
+  - Field: fullName
+    Type: string
+    Value: Test Owner
+  - Field: phoneNumber
+    Type: string
+    Value: +94771234567
+  - Field: address
+    Type: string
+    Value: Colombo, Sri Lanka
+  - Field: kycStatus
+    Type: string
+    Value: pending
+  - Field: uid
+    Type: string
+    Value: iBgRz7oANKAQlCqM7xQG
+  - Field: createdAt
+    Type: timestamp
+    Value: (Click timestamp dropdown එකෙන් "Set to current time" select කරන්න)
+  - Field: updatedAt
+    Type: timestamp
+    Value: (Click timestamp dropdown එකෙන් "Set to current time" select කරන්න)

@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Function to check if the requesting user is an Admin
+function isAdmin() {
+  // Admin User: hansa12@gmail.com
+  return request.auth != null && request.auth.uid in ['YQarWNmYa4Pgq7lg3KZsRnStDhn1'];
+}
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // --- Profile Images (Public read, user can write their own) ---
+    match /profile_images/{userId}/{fileName} {
+      allow read: if true; // Anyone can view profile images
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- KYC Documents (Private - owner only) ---
+    match /kyc_documents/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- NIC Front Images (Private) ---
+    match /nic_front/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- NIC Back Images (Private) ---
+    match /nic_back/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- Bank Statements (Private) ---
+    match /bank_statements/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- Space Images (Public read) ---
+    match /space_images/{ownerId}/{fileName} {
+      allow read: if true; // Anyone can view space images
+      allow write: if request.auth != null && request.auth.uid == ownerId;
+    }
+    
+    // --- Ownership Proof Documents (Private) ---
+    match /ownership_proof/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- Parking Space Photos (Public read) ---
+    match /parking_spaces/{spotId}/{fileName} {
+      allow read: if true; // Anyone can view parking space photos
+      allow write: if request.auth != null;
+    }
+    
+    // --- Live Photos ---
+    match /live_photos/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- Vehicle Images ---
+    match /vehicle_images/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // --- Payment Receipts (Private) ---
+    match /payment_receipts/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null;
+    }
+    
+    // --- Admin access to all files (Catch-all) ---
+    match /{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

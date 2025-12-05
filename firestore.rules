@@ -1,0 +1,132 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // --- Pending Owners Collection (For registration and KYC) ---
+    match /pending_owners/{ownerId} {
+      // Allow users to create their own registration document
+      allow create: if request.auth != null && request.auth.uid == ownerId;
+      // Allow users to read, update, and delete their own pending owner document
+      allow read, update, delete: if request.auth != null && request.auth.uid == ownerId;
+      // Allow admins to read all pending owners
+      allow read: if isAdmin();
+    }
+    
+    // --- Admin Notifications Collection ---
+    match /admin_notifications/{notificationId} {
+      // Only admins can read/write admin notifications
+      allow read, write: if isAdmin();
+      // Allow authenticated users to create notifications (for KYC submissions)
+      allow create: if request.auth != null;
+    }
+    
+    // --- Space Owners Collection ---
+    match /space_owners/{ownerId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.uid;
+    }
+    
+    // --- Parking Spots Collection ---
+    match /parking_spots/{spotId} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == request.resource.data.ownerId;
+      allow delete: if request.auth != null && request.auth.uid == resource.data.ownerId;
+    }
+    
+    // --- Parking Spaces Collection ---
+    match /parking_spaces/{spaceId} {
+      // Allow anyone to read individual documents
+      allow get: if true;
+      // Allow authenticated users to list/query parking spaces
+      allow list: if request.auth != null;
+      // Allow space owners to create/update/delete their own spaces
+      allow create, update: if request.auth != null && request.auth.uid == request.resource.data.ownerId;
+      allow delete: if request.auth != null && request.auth.uid == resource.data.ownerId;
+    }
+    
+    // --- Driver Bookings Collection ---
+    match /driver_bookings/{bookingId} {
+      // Drivers can create their own bookings
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.driverId;
+      
+      // Drivers can read, update, delete their own bookings
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.driverId;
+      
+      // Space owners can read, update bookings (for QR scanning and management)
+      // Allow read and update for all authenticated users (filtering done in app)
+      allow read, update: if request.auth != null;
+      
+      // Allow listing bookings for authenticated users
+      allow list: if request.auth != null;
+    }
+    
+    // --- Driver Parking Collection ---
+    match /driver_parking/{parkingId} {
+      // Drivers can create their own parking sessions
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.driverId;
+      
+      // Drivers can read, update, delete their own parking sessions
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.driverId;
+      
+      // Space owners can read, update, delete parking for their spaces
+      allow read, update, delete: if request.auth != null;
+      
+      // Allow listing parking sessions for authenticated users
+      allow list: if request.auth != null;
+    }
+    
+    // --- Driver Wallets Collection ---
+    match /driver_wallets/{walletId} {
+      // Drivers can read and update their own wallet
+      allow read, update: if request.auth != null && request.auth.uid == walletId;
+      // Allow wallet creation
+      allow create: if request.auth != null;
+    }
+    
+    // --- Space Owner Payments Collection ---
+    match /space_owner_payments/{paymentId} {
+      // Space owners can read their own payments
+      allow read: if request.auth != null && request.auth.uid == resource.data.spaceOwnerId;
+      // Space owners can create payments
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.spaceOwnerId;
+      // Allow listing payments for space owners
+      allow list: if request.auth != null;
+    }
+
+    // --- Space Owner Notifications Collection ---
+    match /space_owner_notifications/{notificationId} {
+      // Space owners can read their own notifications
+      allow read: if request.auth != null && request.auth.uid == resource.data.spaceOwnerId;
+      // Space owners can create notifications
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.spaceOwnerId;
+      // Space owners can update their own notifications (mark as read)
+      allow update: if request.auth != null && request.auth.uid == resource.data.spaceOwnerId;
+      // Allow listing notifications for space owners
+      allow list: if request.auth != null;
+    }
+
+    // --- Space Owner Bookings Collection ---
+    match /space_owner_bookings/{bookingId} {
+      // Space owners can read their own bookings
+      allow read: if request.auth != null && request.auth.uid == resource.data.spaceOwnerId;
+      // Space owners can create bookings
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.spaceOwnerId;
+      // Space owners can update their own bookings
+      allow update: if request.auth != null && request.auth.uid == resource.data.spaceOwnerId;
+      // Allow listing bookings for space owners
+      allow list: if request.auth != null;
+    }
+
+    // Other collections with default rules
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

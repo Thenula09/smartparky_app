@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "972391110111",
+    "project_id": "smartparky-8bb04",
+    "storage_bucket": "smartparky-8bb04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972391110111:android:c35ac5cae61fa66f04606a",
+        "android_client_info": {
+          "package_name": "com.example.smartparky_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKwnaAy-qV3F5heBcCVMopVG8qw5nsnI4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "smartparky-8bb04",
+          "appId": "1:972391110111:android:c35ac5cae61fa66f04606a",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "smartparky-8bb04",
+          "configurations": {
+            "android": "1:972391110111:android:c35ac5cae61fa66f04606a",
+            "ios": "1:972391110111:ios:49f46b884163fdba04606a",
+            "macos": "1:972391110111:ios:49f46b884163fdba04606a",
+            "web": "1:972391110111:web:9af81194cf666cac04606a",
+            "windows": "1:972391110111:web:c1da9008b91e313804606a"
+          }
+        }
+      }
+    }
+  }
+}
